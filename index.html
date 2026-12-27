@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 {% block body %}
 <main class="party">
-  <h1>Happy 19th, {{ name }}</h1>
+  <h1>Happy 20th, {{ name }}</h1>
   <p id="wish" class="wish" aria-live="polite">Tap a candle to light it and reveal a wish.</p>
 
   <div class="cake">
-    {% for row in [(0, 6), (6, 12), (12, 19)] %}
+    {% for row in [(0, 6), (6, 12), (12, 20)] %}
     <div class="tier tier{{ loop.index }}">
       <div class="candles">
         {% for i in range(row[0], row[1]) %}
@@ -19,7 +19,7 @@
     <div class="plate"></div>
   </div>
 
-  <p id="count">0 of 19 candles lit</p>
+  <p id="count">0 of 20 candles lit</p>
   <button id="reset" class="btn">Blow them all out</button>
 </main>
 <script>
@@ -30,7 +30,7 @@
 
   function update() {
     const lit = document.querySelectorAll(".candle.lit").length;
-    count.textContent = lit === 19 ? "All 19 lit. Make your wish!" : lit + " of 19 candles lit";
+    count.textContent = lit === 20 ? "All 20 lit. Make your wish!" : lit + " of 20 candles lit";
   }
   candles.forEach(c => c.addEventListener("click", () => {
     c.classList.add("lit");
