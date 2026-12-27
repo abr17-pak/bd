@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Edit wishes{% endblock %}
+{% block body %}
+<main class="panel">
+  <h1>Edit wishes</h1>
+  {% if saved %}<p role="status">Saved. <a href="{{ url_for('home') }}">See the cake</a></p>{% endif %}
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <label>Birthday person's name <input name="name" value="{{ name }}" maxlength="40"></label>
+    {% for w in wishes %}
+    <label>Candle {{ loop.index }} <input name="wish{{ loop.index0 }}" value="{{ w }}" maxlength="140"></label>
+    {% endfor %}
+    <button class="btn">Save wishes</button>
+  </form>
+  <form method="post" action="{{ url_for('logout') }}">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <button class="btn">Log out</button>
+  </form>
+</main>
+{% endblock %}

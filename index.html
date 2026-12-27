@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block body %}
+<main class="party">
+  <h1>Happy 19th, {{ name }}</h1>
+  <p id="wish" class="wish" aria-live="polite">Tap a candle to light it and reveal a wish.</p>
+
+  <div class="cake">
+    {% for row in [(0, 6), (6, 12), (12, 19)] %}
+    <div class="tier tier{{ loop.index }}">
+      <div class="candles">
+        {% for i in range(row[0], row[1]) %}
+        <button class="candle" data-i="{{ i }}" aria-pressed="false" aria-label="Light candle {{ i + 1 }}">
+          <span class="flame"></span>
+        </button>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+    <div class="plate"></div>
+  </div>
+
+  <p id="count">0 of 19 candles lit</p>
+  <button id="reset" class="btn">Blow them all out</button>
+</main>
+<script>
+  const wishes = {{ wishes|tojson }};
+  const candles = document.querySelectorAll(".candle");
+  const wish = document.getElementById("wish");
+  const count = document.getElementById("count");
+
+  function update() {
+    const lit = document.querySelectorAll(".candle.lit").length;
+    count.textContent = lit === 19 ? "All 19 lit. Make your wish!" : lit + " of 19 candles lit";
+  }
+  candles.forEach(c => c.addEventListener("click", () => {
+    c.classList.add("lit");
+    c.setAttribute("aria-pressed", "true");
+    wish.textContent = wishes[c.dataset.i];
+    update();
+  }));
+  document.getElementById("reset").addEventListener("click", () => {
+    candles.forEach(c => { c.classList.remove("lit"); c.setAttribute("aria-pressed", "false"); });
+    wish.textContent = "Tap a candle to light it and reveal a wish.";
+    update();
+  });
+</script>
+{% endblock %}

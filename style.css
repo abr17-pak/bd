@@ -1,0 +1,37 @@
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100vh; background: linear-gradient(#2b1b4d, #4a2a63); color: #fff4e6;
+       font-family: Nunito, sans-serif; padding: 24px 12px; text-align: center; }
+h1 { font-family: Pacifico, cursive; font-weight: 400; font-size: clamp(1.8rem, 6vw, 3rem); }
+a { color: #ffd166; }
+.wish { max-width: 30rem; min-height: 4.5rem; margin: 16px auto; padding: 14px 18px;
+        display: grid; place-items: center; background: #fff4e6; color: #3a2150;
+        border-radius: 18px; font-size: 1.15rem; font-weight: 700; }
+
+.cake { width: min(100%, 420px); margin: 30px auto 16px; }
+.tier { position: relative; margin: 48px auto 0; height: 70px; border-radius: 16px 16px 4px 4px; }
+.tier::before { content: ""; position: absolute; inset: 0 0 auto; height: 22px; border-radius: inherit;
+  background: radial-gradient(circle at 12px 10px, #fff4e6 13px, transparent 14px) 0 4px / 26px 26px repeat-x, #fff4e6; }
+.tier1 { width: 64%; background: #ff8fab; }
+.tier2 { width: 82%; background: #c77dff; }
+.tier3 { width: 100%; background: #ff8fab; }
+.plate { height: 14px; background: #ffd166; border-radius: 50%; }
+
+.candles { position: absolute; bottom: calc(100% - 8px); left: 0; right: 0;
+           display: flex; justify-content: space-evenly; }
+.candle { position: relative; width: 11px; height: 36px; padding: 0; border: 0; cursor: pointer; border-radius: 3px;
+          background: repeating-linear-gradient(45deg, #fff 0 4px, #4cc9f0 4px 8px); }
+.candle::after { content: ""; position: absolute; inset: -22px -8px 0; }  /* bigger tap area */
+.candle:focus-visible, .btn:focus-visible { outline: 3px solid #ffd166; outline-offset: 3px; }
+.flame { position: absolute; bottom: 100%; left: 50%; width: 4px; height: 6px; background: #555;
+         transform: translateX(-50%); }
+.lit .flame { width: 12px; height: 19px; border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  background: radial-gradient(circle at 50% 75%, #fff 20%, #ffd166 45%, #ff7b00);
+  box-shadow: 0 0 16px 6px #ffb70399; animation: flicker .5s infinite alternate; }
+@keyframes flicker { to { transform: translateX(-50%) scale(.88, 1.1) rotate(3deg); } }
+@media (prefers-reduced-motion: reduce) { .lit .flame { animation: none; } }
+
+.btn { margin-top: 12px; padding: 10px 22px; border: 0; border-radius: 30px; background: #ffd166;
+       color: #3a2150; font: 700 1rem Nunito, sans-serif; cursor: pointer; }
+.panel { max-width: 32rem; margin: auto; }
+label { display: block; text-align: left; margin-top: 12px; font-weight: 700; }
+input { width: 100%; margin-top: 4px; padding: 10px; border: 0; border-radius: 8px; font: inherit; }
